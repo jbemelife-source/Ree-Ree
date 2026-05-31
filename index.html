@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rejoice</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #faf7f5;
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* Subtle gradient orbs */
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  z-index: 1;
+}
+
+.orb1 {
+  width: 400px;
+  height: 400px;
+  background: #ffe5ec;
+  top: -100px;
+  left: -100px;
+  animation: drift 20s infinite ease-in-out;
+}
+
+.orb2 {
+  width: 350px;
+  height: 350px;
+  background: #ffc8dd;
+  bottom: -100px;
+  right: -100px;
+  animation: drift 25s infinite ease-in-out reverse;
+}
+
+@keyframes drift {
+ 0%, 100% { transform: translate(0, 0) scale(1); }
+ 50% { transform: translate(30px, 30px) scale(1.1); }
+}
+
+/* Card */
+.card-container {
+  perspective: 1500px;
+  z-index: 10;
+}
+
+.card {
+  width: 340px;
+  height: 460px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+  cursor: pointer;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 35px;
+  background: white;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* FRONT */
+.card-front {
+  text-align: center;
+}
+
+.card-front .icon {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 30px;
+  opacity: 0.8;
+}
+
+.card-front h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #2d2d2d;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.card-front .name {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: #c77dff;
+  margin-bottom: 40px;
+}
+
+.tap-hint {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  color: #999;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 30px;
+  opacity: 0.6;
+}
+
+/* BACK */
+.card-back {
+  transform: rotateY(180deg);
+  text-align: center;
+}
+
+.card-back h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #2d2d2d;
+  margin-bottom: 25px;
+}
+
+.card-back .message {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #555;
+  font-weight: 300;
+}
+
+.signature {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  color: #c77dff;
+  margin-top: 30px;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .card {
+    width: 300px;
+    height: 420px;
+  }
+  .card-front h1 { font-size: 24px; }
+  .card-front .name { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+
+<div class="card-container">
+  <div class="card" id="loveCard" onclick="flipCard()">
+    
+    <!-- FRONT -->
+    <div class="card-face card-front">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#c77dff" stroke-width="1.5">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+      </svg>
+      <h1>Happy New Month</h1>
+      <h1 class="name">Ádá mü❤️</h1>
+      <p class="tap-hint">Click to open</p>
+    </div>
+    
+    <!-- BACK -->
+    <div class="card-face card-back">
+      <h2>Dear Ree❤️</h2>
+      <p class="message">
+        As we welcome this new month, I pray it brings you peace, joy, and every good thing your heart desires.<br><br>
+        You are my blessing and my greatest gratitude. Thank you for being you.<br><br>
+        May this month be kind to you, just as you are to me and may you always know how deeply you are loved.
+      </p>
+      <p class="signature">With love, NB</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function flipCard() {
+  document.getElementById('loveCard').classList.toggle('flipped');
+}
+
+// Gentle auto-flip hint on first visit
+setTimeout(() => {
+  if(!localStorage.getItem('rejoiceOpened_v2')) {
+    document.getElementById('loveCard').classList.add('flipped');
+    setTimeout(() => {
+      document.getElementById('loveCard').classList.remove('flipped');
+    }, 2000);
+    localStorage.setItem('rejoiceOpened_v2', 'true');
+  }
+}, 1500);
+</script>
+
+</body>
+</html>
